@@ -15,20 +15,14 @@ export default function Scroll() {
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       if (!lottieTween.current) {
-        const isMobile = window.matchMedia('(max-width: 700px)').matches;
         lottieTween.current = LottieScrollTrigger({
           trigger: 'top',
           target: '.lottie-container',
-          animationData: isMobile
-            ? {
-                ...lottieJson,
-                layers: lottieJson.layers.filter(
-                  (layer) => !layer.nm?.startsWith('background ')
-                ),
-              }
-            : lottieJson,
+          animationData: lottieJson,
           rendererSettings: {
-            preserveAspectRatio: isMobile ? 'xMidYMid slice' : 'xMidYMid meet',
+            preserveAspectRatio: window.matchMedia('(max-width: 700px)').matches
+              ? 'xMidYMid slice'
+              : 'xMidYMid meet',
           },
           speed: 'medium',
           start: '-10px -10px',

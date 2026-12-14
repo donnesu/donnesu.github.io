@@ -37,7 +37,7 @@
     height: calc(100lvh + env(safe-area-inset-top) + env(safe-area-inset-bottom)) !important;
     margin: 0;
     overflow: hidden;
-    background: transparent;
+    background: #fff;
   }
 
   .lottie-container {
