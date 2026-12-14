@@ -1,8 +1,11 @@
+import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
+
 function HomePage({ posts }) {
   return (
     <div>
       {posts.map((post) => (
-        <Link href="/[slug]" as={`/${post.slug}`}>
+        <Link key={post.slug} to={`/${post.slug}`}>
           <div>{post.title}</div>
         </Link>
       ))}
@@ -10,4 +13,11 @@ function HomePage({ posts }) {
   );
 }
 
-export default HomePage
+HomePage.propTypes = {
+  posts: PropTypes.arrayOf(PropTypes.shape({
+    slug: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+  })).isRequired,
+};
+
+export default HomePage;

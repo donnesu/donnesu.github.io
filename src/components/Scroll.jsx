@@ -11,7 +11,6 @@ gsap.registerPlugin(ScrollTrigger)
 export default function Scroll() {
 
   const lottieTween = useRef();
-  const infoPage = useRef();
   //lottieanimation
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -31,7 +30,11 @@ export default function Scroll() {
 
     });
 
-    return () => ctx && ctx.revert();
+    return () => {
+      ctx.revert();
+      lottieTween.current?.destroy();
+      lottieTween.current = null;
+    };
   }, []);
 
 
@@ -42,6 +45,6 @@ export default function Scroll() {
       </div>
     </>
   );
-};
+}
 
 

@@ -9,10 +9,25 @@
   width: 100vmax;
   height: auto;
   margin-bottom: -5%;
+  pointer-events: none;
+}
+
+.wrapper *,
+.pin-spacer,
+.pin-spacer * {
+  pointer-events: none !important;
 }
 
 .lottie-container {
   width: 100vw;
   height: auto;
   overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .wrapper {
+    z-index: 3;
+    pointer-events: none;
+    width: 100vw;
+  }
 }

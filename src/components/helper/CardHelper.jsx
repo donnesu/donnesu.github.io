@@ -1,21 +1,27 @@
 import './CardHelper.css'
 import { Link } from 'react-router-dom';
+import PropTypes from 'prop-types';
 
-const CardHelper = (props) => {
-    const {title, link, description, image} = props;
+const CardHelper = ({ title, link, image }) => {
+    const cardImage = <img className='card_img' src={image} alt={title} />;
 
     return (
-        <article className="card_article">
-            <Link to={link}>
-                <img className='card_img' src={image} alt="" />
-            </Link>
-            <div className="card_data">
-                <span className="card_description">{description}</span>
-                <h2 className="card_title">{title}</h2>
-                <Link to={link} className='card_button'>Read More</Link>
-            </div>
+        <article className={`card_article${link === '/LonghornRacing' ? ' card_article--longhorn' : ''}`}>
+            {link.startsWith('http') ? (
+                <a href={link} target="_blank" rel="noreferrer" aria-label={`Visit ${title} project`}>
+                    {cardImage}
+                </a>
+            ) : (
+                <Link to={link}>{cardImage}</Link>
+            )}
         </article>
     )
 }
 
 export default CardHelper;
+
+CardHelper.propTypes = {
+    title: PropTypes.string.isRequired,
+    link: PropTypes.string.isRequired,
+    image: PropTypes.string,
+};

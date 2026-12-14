@@ -25,7 +25,7 @@ function LottieScrollTrigger(vars) {
     st[p] = vars[p];
   }
   animation.addEventListener('DOMLoaded', function () {
-    gsap.to(playhead, {
+    animation.scrollTween = gsap.to(playhead, {
       duration: vars.duration || 0.5,
       delay: vars.delay || 0,
       frame: animation.totalFrames - 1,
@@ -37,6 +37,13 @@ function LottieScrollTrigger(vars) {
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
   });
+
+  const destroy = animation.destroy.bind(animation);
+  animation.destroy = () => {
+    animation.scrollTween?.scrollTrigger?.kill();
+    animation.scrollTween?.kill();
+    destroy();
+  };
 
   return animation;
 }

@@ -12,13 +12,13 @@
     "image": "imageA"
   },
   {
-    "slug": "/CodeAssist",
-    "title": "CodeAssist",
-    "description": "LLM-Powered Grading Feedback",
+    "slug": "https://amrl.cs.utexas.edu/foresight/",
+    "title": "Foresight",
+    "description": "Iterative visual reasoning for robot navigation",
     "image": "imageC"
   },
   {
-    "slug": "/Muck",
+    "slug": "https://snowbawler.itch.io/muck",
     "title": "Muck",
     "description": "Texas Game Jam 2023",
     "image": "imageB"
