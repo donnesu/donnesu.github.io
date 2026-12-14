@@ -33,7 +33,16 @@ function LottieScrollTrigger(vars) {
       delay: vars.delay || 0,
       frame: animation.totalFrames - 1,
       ease: vars.ease || 'none',
-      onUpdate: () => animation.goToAndStop(playhead.frame, true),
+      onUpdate: () => {
+        animation.goToAndStop(playhead.frame, true);
+        if (window.matchMedia('(max-width: 700px)').matches) {
+          const progress = playhead.frame / Math.max(animation.totalFrames - 1, 1);
+          const fadeStart = 0.88;
+          const opacity = Math.max(0, Math.min(1, (1 - progress) / (1 - fadeStart)));
+          const wrapper = target.closest('.wrapper');
+          if (wrapper) wrapper.style.opacity = opacity;
+        }
+      },
       scrollTrigger: st,
     });
   
