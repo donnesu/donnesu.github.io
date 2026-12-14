@@ -19,6 +19,11 @@ export default function Scroll() {
           trigger: 'top',
           target: '.lottie-container',
           animationData: lottieJson,
+          rendererSettings: {
+            preserveAspectRatio: window.matchMedia('(max-width: 700px)').matches
+              ? 'xMidYMid slice'
+              : 'xMidYMid meet',
+          },
           speed: 'medium',
           start: '-10px -10px',
           end: '+=200%',

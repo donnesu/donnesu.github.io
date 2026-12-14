@@ -16,13 +16,16 @@ function LottieScrollTrigger(vars) {
     animation = lottie.loadAnimation({
       container: target,
       renderer: vars.renderer || 'svg',
+      rendererSettings: vars.rendererSettings,
       loop: false,
       autoplay: false,
       path: vars.path,
       animationData: vars.animationData,
     });
   for (let p in vars) {
-    st[p] = vars[p];
+    if (p !== 'rendererSettings') {
+      st[p] = vars[p];
+    }
   }
   animation.addEventListener('DOMLoaded', function () {
     animation.scrollTween = gsap.to(playhead, {
