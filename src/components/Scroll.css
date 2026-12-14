@@ -32,8 +32,8 @@
     pointer-events: none;
     width: 100vw;
     height: 100vh;
-    height: 100dvh;
-    height: calc(100dvh + env(safe-area-inset-bottom));
+    min-height: 100svh;
+    height: 100lvh;
     margin: 0;
     overflow: hidden;
     background: #fff;
